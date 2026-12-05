@@ -128,6 +128,19 @@ public class AsyncDVRs {
      * 
      * @param uuid Filter by DVR UUID.
      * @param lineup Filter by lineup.
+     * @return {@code CompletableFuture<ListDVRsResponse>} - The async response
+     */
+    public CompletableFuture<ListDVRsResponse> listDVRs(Optional<String> uuid, Optional<String> lineup) {
+        return listDVRs(uuid, lineup, Optional.empty());
+    }
+
+    /**
+     * Get DVRs
+     * 
+     * <p>Get the list of all available DVRs
+     * 
+     * @param uuid Filter by DVR UUID.
+     * @param lineup Filter by lineup.
      * @param options additional options
      * @return {@code CompletableFuture<ListDVRsResponse>} - The async response
      */

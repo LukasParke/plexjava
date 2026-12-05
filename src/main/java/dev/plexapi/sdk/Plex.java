@@ -67,6 +67,20 @@ public class Plex {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetServerResourcesResponse getServerResources(GetServerResourcesRequest request, Optional<String> serverURL) {
+        return getServerResources(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Server Resources
+     * 
+     * <p>Get Plex server access tokens and server connections
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails

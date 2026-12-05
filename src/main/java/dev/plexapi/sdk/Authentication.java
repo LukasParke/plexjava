@@ -131,6 +131,20 @@ public class Authentication {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public RegisterDeviceJWKResponse registerDeviceJWK(RegisterDeviceJWKRequest request, Optional<String> serverURL) {
+        return registerDeviceJWK(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Register Device JWK
+     * 
+     * <p>Register a device public key (JWK) for JWT-based authentication.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -167,6 +181,20 @@ public class Authentication {
      */
     public GetAuthKeysResponse getAuthKeys(GetAuthKeysRequest request) {
         return getAuthKeys(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Auth Keys
+     * 
+     * <p>Get Plex public JWKs for signature verification.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetAuthKeysResponse getAuthKeys(GetAuthKeysRequest request, Optional<String> serverURL) {
+        return getAuthKeys(request, serverURL, Optional.empty());
     }
 
     /**
@@ -221,6 +249,20 @@ public class Authentication {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetAuthNonceResponse getAuthNonce(GetAuthNonceRequest request, Optional<String> serverURL) {
+        return getAuthNonce(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Auth Nonce
+     * 
+     * <p>Get a nonce to sign in client JWT authentication flow.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -257,6 +299,20 @@ public class Authentication {
      */
     public ExchangeJWTTokenResponse exchangeJWTToken(ExchangeJWTTokenRequest request) {
         return exchangeJWTToken(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Exchange JWT Token
+     * 
+     * <p>Exchange a signed client JWT for a Plex JWT token.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ExchangeJWTTokenResponse exchangeJWTToken(ExchangeJWTTokenRequest request, Optional<String> serverURL) {
+        return exchangeJWTToken(request, serverURL, Optional.empty());
     }
 
     /**
@@ -311,6 +367,20 @@ public class Authentication {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetClaimTokenResponse getClaimToken(GetClaimTokenRequest request, Optional<String> serverURL) {
+        return getClaimToken(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Claim Token
+     * 
+     * <p>Get a claim token for new server setup.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -354,6 +424,19 @@ public class Authentication {
      * <p>Get Plex Pass feature flags for the logged-in user.
      * 
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetFeaturesResponse getFeatures(Optional<String> serverURL) {
+        return getFeatures(serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Features
+     * 
+     * <p>Get Plex Pass feature flags for the logged-in user.
+     * 
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -387,6 +470,19 @@ public class Authentication {
      */
     public PingResponse pingDirect() {
         return ping(Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Ping the server
+     * 
+     * <p>Health / latency check. No authentication required.
+     * 
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PingResponse ping(Optional<String> serverURL) {
+        return ping(serverURL, Optional.empty());
     }
 
     /**
@@ -444,6 +540,25 @@ public class Authentication {
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateOAuthPinResponse createOAuthPin(
+            CreateOAuthPinRequest request, CreateOAuthPinSecurity security,
+            Optional<String> serverURL) {
+        return createOAuthPin(request, security, serverURL,
+            Optional.empty());
+    }
+
+    /**
+     * Create OAuth PIN
+     * 
+     * <p>Create a 4-character PIN for device linking via OAuth. The user must visit https://plex.tv/link and
+     * enter the PIN to authorize the device.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param security The security details to use for authentication.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -487,6 +602,19 @@ public class Authentication {
      * <p>Legacy PIN creation (XML).
      * 
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateLegacyPinResponse createLegacyPin(Optional<String> serverURL) {
+        return createLegacyPin(serverURL, Optional.empty());
+    }
+
+    /**
+     * Create Legacy PIN
+     * 
+     * <p>Legacy PIN creation (XML).
+     * 
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -520,6 +648,20 @@ public class Authentication {
      */
     public LinkOAuthPinResponse linkOAuthPinDirect() {
         return linkOAuthPin(Optional.empty(), Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Link OAuth PIN
+     * 
+     * <p>Link a PIN to an account (OAuth completion).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public LinkOAuthPinResponse linkOAuthPin(Optional<? extends LinkOAuthPinAuthenticationRequestBody> request, Optional<String> serverURL) {
+        return linkOAuthPin(request, serverURL, Optional.empty());
     }
 
     /**
@@ -574,6 +716,20 @@ public class Authentication {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetServerAccessTokensResponse getServerAccessTokens(GetServerAccessTokensRequest request, Optional<String> serverURL) {
+        return getServerAccessTokens(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Server Access Tokens
+     * 
+     * <p>List access tokens for the server.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -610,6 +766,20 @@ public class Authentication {
      */
     public GetTokenDetailsResponse getTokenDetails(GetTokenDetailsRequest request) {
         return getTokenDetails(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Token Details
+     * 
+     * <p>Get the User data from the provided X-Plex-Token
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetTokenDetailsResponse getTokenDetails(GetTokenDetailsRequest request, Optional<String> serverURL) {
+        return getTokenDetails(request, serverURL, Optional.empty());
     }
 
     /**
@@ -664,6 +834,20 @@ public class Authentication {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ChangePasswordResponse changePassword(ChangePasswordRequest request, Optional<String> serverURL) {
+        return changePassword(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Change Password
+     * 
+     * <p>Change or reset the logged-in user's password.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -700,6 +884,20 @@ public class Authentication {
      */
     public PostUsersSignInDataResponse postUsersSignInData(PostUsersSignInDataRequest request) {
         return postUsersSignInData(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get User Sign In Data
+     * 
+     * <p>Sign in user with username and password and return user data with Plex authentication token
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PostUsersSignInDataResponse postUsersSignInData(PostUsersSignInDataRequest request, Optional<String> serverURL) {
+        return postUsersSignInData(request, serverURL, Optional.empty());
     }
 
     /**
@@ -754,6 +952,20 @@ public class Authentication {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public SignOutResponse signOut(SignOutRequest request, Optional<String> serverURL) {
+        return signOut(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Sign Out
+     * 
+     * <p>Invalidate the current authentication token.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -790,6 +1002,20 @@ public class Authentication {
      */
     public SwitchHomeUserResponse switchHomeUser(SwitchHomeUserRequest request) {
         return switchHomeUser(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Switch Home User
+     * 
+     * <p>Switch to a Plex Home user and return a new auth token.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public SwitchHomeUserResponse switchHomeUser(SwitchHomeUserRequest request, Optional<String> serverURL) {
+        return switchHomeUser(request, serverURL, Optional.empty());
     }
 
     /**
@@ -836,6 +1062,24 @@ public class Authentication {
      */
     public GetOAuthPinResponse getOAuthPin(GetOAuthPinRequest request, GetOAuthPinSecurity security) {
         return getOAuthPin(request, security, Optional.empty(),
+            Optional.empty());
+    }
+
+    /**
+     * Get OAuth PIN Status
+     * 
+     * <p>Poll the PIN status. Returns authToken when the user has linked the device.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param security The security details to use for authentication.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetOAuthPinResponse getOAuthPin(
+            GetOAuthPinRequest request, GetOAuthPinSecurity security,
+            Optional<String> serverURL) {
+        return getOAuthPin(request, security, serverURL,
             Optional.empty());
     }
 

@@ -150,6 +150,19 @@ public class Users {
      * <p>Get legacy published server connections (XML).
      * 
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetLegacyResourcesResponse getLegacyResources(Optional<String> serverURL) {
+        return getLegacyResources(serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Legacy Resources
+     * 
+     * <p>Get legacy published server connections (XML).
+     * 
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -183,6 +196,19 @@ public class Users {
      */
     public GetLegacyUsersResponse getLegacyUsersDirect() {
         return getLegacyUsers(Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Legacy Users
+     * 
+     * <p>Get legacy friends list (XML).
+     * 
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetLegacyUsersResponse getLegacyUsers(Optional<String> serverURL) {
+        return getLegacyUsers(serverURL, Optional.empty());
     }
 
     /**
@@ -225,6 +251,20 @@ public class Users {
      */
     public GetFriendsResponse getFriends(GetFriendsRequest request) {
         return getFriends(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Friends
+     * 
+     * <p>Get the list of friends and shared users.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetFriendsResponse getFriends(GetFriendsRequest request, Optional<String> serverURL) {
+        return getFriends(request, serverURL, Optional.empty());
     }
 
     /**
@@ -277,6 +317,19 @@ public class Users {
      * <p>Get Plex Home user list.
      * 
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetHomeResponse getHome(Optional<String> serverURL) {
+        return getHome(serverURL, Optional.empty());
+    }
+
+    /**
+     * Get home hubs
+     * 
+     * <p>Get Plex Home user list.
+     * 
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -311,6 +364,20 @@ public class Users {
      */
     public GetHomeUsersResponse getHomeUsers(GetHomeUsersRequest request) {
         return getHomeUsers(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get home hubs Users
+     * 
+     * <p>Get the list of Plex Home users.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetHomeUsersResponse getHomeUsers(GetHomeUsersRequest request, Optional<String> serverURL) {
+        return getHomeUsers(request, serverURL, Optional.empty());
     }
 
     /**
@@ -356,6 +423,20 @@ public class Users {
      */
     public CreateHomeUserResponse createHomeUser(CreateHomeUserRequest request) {
         return createHomeUser(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Create Home User
+     * 
+     * <p>Create a new Plex Home user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateHomeUserResponse createHomeUser(CreateHomeUserRequest request, Optional<String> serverURL) {
+        return createHomeUser(request, serverURL, Optional.empty());
     }
 
     /**
@@ -454,6 +535,20 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetUserServerResponse getUserServer(GetUserServerRequest request, Optional<String> serverURL) {
+        return getUserServer(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get User Server Association
+     * 
+     * <p>Get server association information for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -490,6 +585,20 @@ public class Users {
      */
     public GetServerUserFeaturesResponse getServerUserFeatures(GetServerUserFeaturesRequest request) {
         return getServerUserFeatures(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Server User Features
+     * 
+     * <p>Get features enabled per shared user for the server.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetServerUserFeaturesResponse getServerUserFeatures(GetServerUserFeaturesRequest request, Optional<String> serverURL) {
+        return getServerUserFeatures(request, serverURL, Optional.empty());
     }
 
     /**
@@ -544,6 +653,20 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ShareServerResponse shareServer(ShareServerRequest request, Optional<String> serverURL) {
+        return shareServer(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Share Server
+     * 
+     * <p>Share a server with a friend or managed user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -580,6 +703,20 @@ public class Users {
      */
     public UpdateViewStateSyncResponse updateViewStateSync(UpdateViewStateSyncRequest request) {
         return updateViewStateSync(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Update View State Sync
+     * 
+     * <p>Enable or disable watch-state sync consent for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateViewStateSyncResponse updateViewStateSync(UpdateViewStateSyncRequest request, Optional<String> serverURL) {
+        return updateViewStateSync(request, serverURL, Optional.empty());
     }
 
     /**
@@ -637,6 +774,21 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetUsersResponse getUsers(GetUsersRequest request, Optional<String> serverURL) {
+        return getUsers(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get list of all connected users
+     * 
+     * <p>Get list of all users that are friends and have library access with the provided Plex authentication
+     * token
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -673,6 +825,20 @@ public class Users {
      */
     public GetAccountXMLResponse getAccountXML(GetAccountXMLRequest request) {
         return getAccountXML(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Account (XML)
+     * 
+     * <p>Get the logged-in user's account details in XML format (legacy v1 endpoint).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetAccountXMLResponse getAccountXML(GetAccountXMLRequest request, Optional<String> serverURL) {
+        return getAccountXML(request, serverURL, Optional.empty());
     }
 
     /**
@@ -727,6 +893,20 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetAccountJSONResponse getAccountJSON(GetAccountJSONRequest request, Optional<String> serverURL) {
+        return getAccountJSON(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Account (JSON)
+     * 
+     * <p>Get the logged-in user's account details in JSON format (legacy v1 endpoint).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -763,6 +943,20 @@ public class Users {
      */
     public AcceptInviteResponse acceptInvite(AcceptInviteRequest request) {
         return acceptInvite(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Accept an Invite
+     * 
+     * <p>Accept a pending Plex friend, home, or server invitation.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public AcceptInviteResponse acceptInvite(AcceptInviteRequest request, Optional<String> serverURL) {
+        return acceptInvite(request, serverURL, Optional.empty());
     }
 
     /**
@@ -817,6 +1011,20 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public DeleteHomeUserResponse deleteHomeUser(DeleteHomeUserRequest request, Optional<String> serverURL) {
+        return deleteHomeUser(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Delete Home User
+     * 
+     * <p>Remove a Plex Home user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -853,6 +1061,20 @@ public class Users {
      */
     public UpdateHomeUserResponse updateHomeUser(UpdateHomeUserRequest request) {
         return updateHomeUser(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Update Home User
+     * 
+     * <p>Update a Plex Home user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateHomeUserResponse updateHomeUser(UpdateHomeUserRequest request, Optional<String> serverURL) {
+        return updateHomeUser(request, serverURL, Optional.empty());
     }
 
     /**
@@ -907,6 +1129,20 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateRestrictedUserResponse updateRestrictedUser(UpdateRestrictedUserRequest request, Optional<String> serverURL) {
+        return updateRestrictedUser(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Update Restricted User
+     * 
+     * <p>Update restricted (managed) home user settings.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -943,6 +1179,20 @@ public class Users {
      */
     public GetServerDetailsResponse getServerDetails(GetServerDetailsRequest request) {
         return getServerDetails(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Server Details
+     * 
+     * <p>Get server details for sharing.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetServerDetailsResponse getServerDetails(GetServerDetailsRequest request, Optional<String> serverURL) {
+        return getServerDetails(request, serverURL, Optional.empty());
     }
 
     /**
@@ -997,6 +1247,20 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ShareServerLegacyResponse shareServerLegacy(ShareServerLegacyRequest request, Optional<String> serverURL) {
+        return shareServerLegacy(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Share Server (Legacy v1)
+     * 
+     * <p>Share a library with a friend (legacy v1 XML endpoint).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -1033,6 +1297,20 @@ public class Users {
      */
     public RemoveShareResponse removeShare(RemoveShareRequest request) {
         return removeShare(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Remove Share
+     * 
+     * <p>Remove a share / friend.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public RemoveShareResponse removeShare(RemoveShareRequest request, Optional<String> serverURL) {
+        return removeShare(request, serverURL, Optional.empty());
     }
 
     /**
@@ -1087,6 +1365,20 @@ public class Users {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateShareResponse updateShare(UpdateShareRequest request, Optional<String> serverURL) {
+        return updateShare(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Update Share
+     * 
+     * <p>Update friend filters (allowSync, filterMovies, etc.).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -1123,6 +1415,20 @@ public class Users {
      */
     public GetUserOptOutsResponse getUserOptOuts(GetUserOptOutsRequest request) {
         return getUserOptOuts(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get User Opt-Outs
+     * 
+     * <p>Get online media source opt-out settings for a user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetUserOptOutsResponse getUserOptOuts(GetUserOptOutsRequest request, Optional<String> serverURL) {
+        return getUserOptOuts(request, serverURL, Optional.empty());
     }
 
     /**

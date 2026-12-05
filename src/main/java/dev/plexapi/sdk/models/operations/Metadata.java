@@ -637,11 +637,12 @@ public class Metadata {
     private Optional<Long> updatedAt;
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("useOriginalTitle")
-    private Optional<Boolean> useOriginalTitle;
+    private Optional<? extends UseOriginalTitle> useOriginalTitle;
 
     /**
      * When the user has rated an item, this contains the user rating
@@ -772,7 +773,7 @@ public class Metadata {
             @JsonProperty("thumbBlurHash") Optional<String> thumbBlurHash,
             @JsonProperty("titleSort") Optional<String> titleSort,
             @JsonProperty("updatedAt") Optional<Long> updatedAt,
-            @JsonProperty("useOriginalTitle") Optional<Boolean> useOriginalTitle,
+            @JsonProperty("useOriginalTitle") Optional<? extends UseOriginalTitle> useOriginalTitle,
             @JsonProperty("userRating") Optional<Float> userRating,
             @JsonProperty("viewCount") Optional<Integer> viewCount,
             @JsonProperty("viewedLeafCount") Optional<Integer> viewedLeafCount,
@@ -1649,11 +1650,13 @@ public class Metadata {
     }
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<Boolean> useOriginalTitle() {
-        return useOriginalTitle;
+    public Optional<UseOriginalTitle> useOriginalTitle() {
+        return (Optional<UseOriginalTitle>) useOriginalTitle;
     }
 
     /**
@@ -3214,9 +3217,10 @@ public class Metadata {
     }
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
-    public Metadata withUseOriginalTitle(boolean useOriginalTitle) {
+    public Metadata withUseOriginalTitle(UseOriginalTitle useOriginalTitle) {
         Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
         this.useOriginalTitle = Optional.ofNullable(useOriginalTitle);
         return this;
@@ -3224,9 +3228,10 @@ public class Metadata {
 
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
-    public Metadata withUseOriginalTitle(Optional<Boolean> useOriginalTitle) {
+    public Metadata withUseOriginalTitle(Optional<? extends UseOriginalTitle> useOriginalTitle) {
         Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
         this.useOriginalTitle = useOriginalTitle;
         return this;
@@ -3752,7 +3757,7 @@ public class Metadata {
 
         private Optional<Long> updatedAt = Optional.empty();
 
-        private Optional<Boolean> useOriginalTitle = Optional.empty();
+        private Optional<? extends UseOriginalTitle> useOriginalTitle = Optional.empty();
 
         private Optional<Float> userRating = Optional.empty();
 
@@ -5275,18 +5280,20 @@ public class Metadata {
 
 
         /**
-         * Whether to display the original title.
+         * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+         * (true).
          */
-        public Builder useOriginalTitle(boolean useOriginalTitle) {
+        public Builder useOriginalTitle(UseOriginalTitle useOriginalTitle) {
             Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
             this.useOriginalTitle = Optional.ofNullable(useOriginalTitle);
             return this;
         }
 
         /**
-         * Whether to display the original title.
+         * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+         * (true).
          */
-        public Builder useOriginalTitle(Optional<Boolean> useOriginalTitle) {
+        public Builder useOriginalTitle(Optional<? extends UseOriginalTitle> useOriginalTitle) {
             Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
             this.useOriginalTitle = useOriginalTitle;
             return this;

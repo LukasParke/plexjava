@@ -68,6 +68,19 @@ public class AsyncPlex {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetServerResourcesResponse>} - The async response
+     */
+    public CompletableFuture<GetServerResourcesResponse> getServerResources(GetServerResourcesRequest request, Optional<String> serverURL) {
+        return getServerResources(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Server Resources
+     * 
+     * <p>Get Plex server access tokens and server connections
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetServerResourcesResponse>} - The async response
      */

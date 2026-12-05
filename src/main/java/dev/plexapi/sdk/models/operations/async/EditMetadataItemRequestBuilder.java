@@ -12,6 +12,7 @@ import dev.plexapi.sdk.utils.Headers;
 import dev.plexapi.sdk.utils.Options;
 import dev.plexapi.sdk.utils.RetryConfig;
 import dev.plexapi.sdk.utils.Utils;
+import java.time.Duration;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
@@ -19,6 +20,7 @@ public class EditMetadataItemRequestBuilder {
 
     private EditMetadataItemRequest request;
     private Optional<RetryConfig> retryConfig = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -43,10 +45,23 @@ public class EditMetadataItemRequestBuilder {
         this.retryConfig = retryConfig;
         return this;
     }
+                
+    public EditMetadataItemRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public EditMetadataItemRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public CompletableFuture<EditMetadataItemResponse> call() {
         Optional<Options> options = Optional.of(Options.builder()
             .retryConfig(retryConfig)
+            .timeout(timeout)
             .build());
 
         AsyncRequestOperation<EditMetadataItemRequest, EditMetadataItemResponse> operation

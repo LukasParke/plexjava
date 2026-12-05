@@ -136,6 +136,20 @@ public class LiveTV {
      * 
      * @param dvrId Filter by DVR ID.
      * @param channel Filter by channel ID.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetSessionsResponse getSessions(Optional<Long> dvrId, Optional<Long> channel) {
+        return getSessions(dvrId, channel, Optional.empty());
+    }
+
+    /**
+     * Get all sessions
+     * 
+     * <p>Get all livetv sessions and metadata
+     * 
+     * @param dvrId Filter by DVR ID.
+     * @param channel Filter by channel ID.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails

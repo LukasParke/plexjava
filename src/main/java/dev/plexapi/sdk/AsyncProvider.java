@@ -103,6 +103,19 @@ public class AsyncProvider {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<AddToWatchlistResponse>} - The async response
+     */
+    public CompletableFuture<AddToWatchlistResponse> addToWatchlist(AddToWatchlistRequest request, Optional<String> serverURL) {
+        return addToWatchlist(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Add to Watchlist
+     * 
+     * <p>Add an item to the user's Plex Discover watchlist.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<AddToWatchlistResponse>} - The async response
      */
@@ -139,6 +152,19 @@ public class AsyncProvider {
      */
     public CompletableFuture<RemoveFromWatchlistResponse> removeFromWatchlist(RemoveFromWatchlistRequest request) {
         return removeFromWatchlist(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Remove from Watchlist
+     * 
+     * <p>Remove an item from the user's Plex Discover watchlist.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<RemoveFromWatchlistResponse>} - The async response
+     */
+    public CompletableFuture<RemoveFromWatchlistResponse> removeFromWatchlist(RemoveFromWatchlistRequest request, Optional<String> serverURL) {
+        return removeFromWatchlist(request, serverURL, Optional.empty());
     }
 
     /**
@@ -193,6 +219,19 @@ public class AsyncProvider {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<SearchDiscoverResponse>} - The async response
+     */
+    public CompletableFuture<SearchDiscoverResponse> searchDiscover(SearchDiscoverRequest request, Optional<String> serverURL) {
+        return searchDiscover(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Search Discover
+     * 
+     * <p>Search movies and shows in Plex Discover.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<SearchDiscoverResponse>} - The async response
      */
@@ -229,6 +268,19 @@ public class AsyncProvider {
      */
     public CompletableFuture<GetWatchlistResponse> getWatchlist(GetWatchlistRequest request) {
         return getWatchlist(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Watchlist
+     * 
+     * <p>Get the user's Plex Discover watchlist.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetWatchlistResponse>} - The async response
+     */
+    public CompletableFuture<GetWatchlistResponse> getWatchlist(GetWatchlistRequest request, Optional<String> serverURL) {
+        return getWatchlist(request, serverURL, Optional.empty());
     }
 
     /**

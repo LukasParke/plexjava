@@ -47,7 +47,7 @@ afterEvaluate {
                     description = config.description
                     url = 'https://github.com/LukeHagar/plexjava'
                     scm {
-                        url = 'github.com/LukeHagar/plexjava'
+                        url = 'https://github.com/LukeHagar/plexjava'
                         connection = 'scm:git:ssh://git@github.com/LukeHagar/plexjava.git'
                     }
                     licenses {

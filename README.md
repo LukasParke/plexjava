@@ -75,7 +75,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'dev.plexapi:plexapi:0.25.3'
+implementation 'dev.plexapi:plexapi:0.25.4'
 ```
 
 Maven:
@@ -83,7 +83,7 @@ Maven:
 <dependency>
     <groupId>dev.plexapi</groupId>
     <artifactId>plexapi</artifactId>
-    <version>0.25.3</version>
+    <version>0.25.4</version>
 </dependency>
 ```
 

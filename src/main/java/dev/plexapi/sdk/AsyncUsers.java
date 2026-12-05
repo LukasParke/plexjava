@@ -151,6 +151,18 @@ public class AsyncUsers {
      * <p>Get legacy published server connections (XML).
      * 
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetLegacyResourcesResponse>} - The async response
+     */
+    public CompletableFuture<GetLegacyResourcesResponse> getLegacyResources(Optional<String> serverURL) {
+        return getLegacyResources(serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Legacy Resources
+     * 
+     * <p>Get legacy published server connections (XML).
+     * 
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetLegacyResourcesResponse>} - The async response
      */
@@ -184,6 +196,18 @@ public class AsyncUsers {
      */
     public CompletableFuture<GetLegacyUsersResponse> getLegacyUsersDirect() {
         return getLegacyUsers(Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Legacy Users
+     * 
+     * <p>Get legacy friends list (XML).
+     * 
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetLegacyUsersResponse>} - The async response
+     */
+    public CompletableFuture<GetLegacyUsersResponse> getLegacyUsers(Optional<String> serverURL) {
+        return getLegacyUsers(serverURL, Optional.empty());
     }
 
     /**
@@ -226,6 +250,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<GetFriendsResponse> getFriends(GetFriendsRequest request) {
         return getFriends(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Friends
+     * 
+     * <p>Get the list of friends and shared users.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetFriendsResponse>} - The async response
+     */
+    public CompletableFuture<GetFriendsResponse> getFriends(GetFriendsRequest request, Optional<String> serverURL) {
+        return getFriends(request, serverURL, Optional.empty());
     }
 
     /**
@@ -278,6 +315,18 @@ public class AsyncUsers {
      * <p>Get Plex Home user list.
      * 
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetHomeResponse>} - The async response
+     */
+    public CompletableFuture<GetHomeResponse> getHome(Optional<String> serverURL) {
+        return getHome(serverURL, Optional.empty());
+    }
+
+    /**
+     * Get home hubs
+     * 
+     * <p>Get Plex Home user list.
+     * 
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetHomeResponse>} - The async response
      */
@@ -312,6 +361,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<GetHomeUsersResponse> getHomeUsers(GetHomeUsersRequest request) {
         return getHomeUsers(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get home hubs Users
+     * 
+     * <p>Get the list of Plex Home users.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetHomeUsersResponse>} - The async response
+     */
+    public CompletableFuture<GetHomeUsersResponse> getHomeUsers(GetHomeUsersRequest request, Optional<String> serverURL) {
+        return getHomeUsers(request, serverURL, Optional.empty());
     }
 
     /**
@@ -357,6 +419,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<CreateHomeUserResponse> createHomeUser(CreateHomeUserRequest request) {
         return createHomeUser(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Create Home User
+     * 
+     * <p>Create a new Plex Home user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<CreateHomeUserResponse>} - The async response
+     */
+    public CompletableFuture<CreateHomeUserResponse> createHomeUser(CreateHomeUserRequest request, Optional<String> serverURL) {
+        return createHomeUser(request, serverURL, Optional.empty());
     }
 
     /**
@@ -457,6 +532,19 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetUserServerResponse>} - The async response
+     */
+    public CompletableFuture<GetUserServerResponse> getUserServer(GetUserServerRequest request, Optional<String> serverURL) {
+        return getUserServer(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get User Server Association
+     * 
+     * <p>Get server association information for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetUserServerResponse>} - The async response
      */
@@ -493,6 +581,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<GetServerUserFeaturesResponse> getServerUserFeatures(GetServerUserFeaturesRequest request) {
         return getServerUserFeatures(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Server User Features
+     * 
+     * <p>Get features enabled per shared user for the server.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetServerUserFeaturesResponse>} - The async response
+     */
+    public CompletableFuture<GetServerUserFeaturesResponse> getServerUserFeatures(GetServerUserFeaturesRequest request, Optional<String> serverURL) {
+        return getServerUserFeatures(request, serverURL, Optional.empty());
     }
 
     /**
@@ -547,6 +648,19 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<ShareServerResponse>} - The async response
+     */
+    public CompletableFuture<ShareServerResponse> shareServer(ShareServerRequest request, Optional<String> serverURL) {
+        return shareServer(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Share Server
+     * 
+     * <p>Share a server with a friend or managed user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<ShareServerResponse>} - The async response
      */
@@ -583,6 +697,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<UpdateViewStateSyncResponse> updateViewStateSync(UpdateViewStateSyncRequest request) {
         return updateViewStateSync(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Update View State Sync
+     * 
+     * <p>Enable or disable watch-state sync consent for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<UpdateViewStateSyncResponse>} - The async response
+     */
+    public CompletableFuture<UpdateViewStateSyncResponse> updateViewStateSync(UpdateViewStateSyncRequest request, Optional<String> serverURL) {
+        return updateViewStateSync(request, serverURL, Optional.empty());
     }
 
     /**
@@ -640,6 +767,20 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetUsersResponse>} - The async response
+     */
+    public CompletableFuture<GetUsersResponse> getUsers(GetUsersRequest request, Optional<String> serverURL) {
+        return getUsers(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get list of all connected users
+     * 
+     * <p>Get list of all users that are friends and have library access with the provided Plex authentication
+     * token
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetUsersResponse>} - The async response
      */
@@ -676,6 +817,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<GetAccountXMLResponse> getAccountXML(GetAccountXMLRequest request) {
         return getAccountXML(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Account (XML)
+     * 
+     * <p>Get the logged-in user's account details in XML format (legacy v1 endpoint).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetAccountXMLResponse>} - The async response
+     */
+    public CompletableFuture<GetAccountXMLResponse> getAccountXML(GetAccountXMLRequest request, Optional<String> serverURL) {
+        return getAccountXML(request, serverURL, Optional.empty());
     }
 
     /**
@@ -730,6 +884,19 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetAccountJSONResponse>} - The async response
+     */
+    public CompletableFuture<GetAccountJSONResponse> getAccountJSON(GetAccountJSONRequest request, Optional<String> serverURL) {
+        return getAccountJSON(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Account (JSON)
+     * 
+     * <p>Get the logged-in user's account details in JSON format (legacy v1 endpoint).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetAccountJSONResponse>} - The async response
      */
@@ -766,6 +933,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<AcceptInviteResponse> acceptInvite(AcceptInviteRequest request) {
         return acceptInvite(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Accept an Invite
+     * 
+     * <p>Accept a pending Plex friend, home, or server invitation.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<AcceptInviteResponse>} - The async response
+     */
+    public CompletableFuture<AcceptInviteResponse> acceptInvite(AcceptInviteRequest request, Optional<String> serverURL) {
+        return acceptInvite(request, serverURL, Optional.empty());
     }
 
     /**
@@ -820,6 +1000,19 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<DeleteHomeUserResponse>} - The async response
+     */
+    public CompletableFuture<DeleteHomeUserResponse> deleteHomeUser(DeleteHomeUserRequest request, Optional<String> serverURL) {
+        return deleteHomeUser(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Delete Home User
+     * 
+     * <p>Remove a Plex Home user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<DeleteHomeUserResponse>} - The async response
      */
@@ -856,6 +1049,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<UpdateHomeUserResponse> updateHomeUser(UpdateHomeUserRequest request) {
         return updateHomeUser(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Update Home User
+     * 
+     * <p>Update a Plex Home user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<UpdateHomeUserResponse>} - The async response
+     */
+    public CompletableFuture<UpdateHomeUserResponse> updateHomeUser(UpdateHomeUserRequest request, Optional<String> serverURL) {
+        return updateHomeUser(request, serverURL, Optional.empty());
     }
 
     /**
@@ -910,6 +1116,19 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<UpdateRestrictedUserResponse>} - The async response
+     */
+    public CompletableFuture<UpdateRestrictedUserResponse> updateRestrictedUser(UpdateRestrictedUserRequest request, Optional<String> serverURL) {
+        return updateRestrictedUser(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Update Restricted User
+     * 
+     * <p>Update restricted (managed) home user settings.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<UpdateRestrictedUserResponse>} - The async response
      */
@@ -946,6 +1165,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<GetServerDetailsResponse> getServerDetails(GetServerDetailsRequest request) {
         return getServerDetails(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Server Details
+     * 
+     * <p>Get server details for sharing.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetServerDetailsResponse>} - The async response
+     */
+    public CompletableFuture<GetServerDetailsResponse> getServerDetails(GetServerDetailsRequest request, Optional<String> serverURL) {
+        return getServerDetails(request, serverURL, Optional.empty());
     }
 
     /**
@@ -1000,6 +1232,19 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<ShareServerLegacyResponse>} - The async response
+     */
+    public CompletableFuture<ShareServerLegacyResponse> shareServerLegacy(ShareServerLegacyRequest request, Optional<String> serverURL) {
+        return shareServerLegacy(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Share Server (Legacy v1)
+     * 
+     * <p>Share a library with a friend (legacy v1 XML endpoint).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<ShareServerLegacyResponse>} - The async response
      */
@@ -1036,6 +1281,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<RemoveShareResponse> removeShare(RemoveShareRequest request) {
         return removeShare(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Remove Share
+     * 
+     * <p>Remove a share / friend.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<RemoveShareResponse>} - The async response
+     */
+    public CompletableFuture<RemoveShareResponse> removeShare(RemoveShareRequest request, Optional<String> serverURL) {
+        return removeShare(request, serverURL, Optional.empty());
     }
 
     /**
@@ -1090,6 +1348,19 @@ public class AsyncUsers {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<UpdateShareResponse>} - The async response
+     */
+    public CompletableFuture<UpdateShareResponse> updateShare(UpdateShareRequest request, Optional<String> serverURL) {
+        return updateShare(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Update Share
+     * 
+     * <p>Update friend filters (allowSync, filterMovies, etc.).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<UpdateShareResponse>} - The async response
      */
@@ -1126,6 +1397,19 @@ public class AsyncUsers {
      */
     public CompletableFuture<GetUserOptOutsResponse> getUserOptOuts(GetUserOptOutsRequest request) {
         return getUserOptOuts(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get User Opt-Outs
+     * 
+     * <p>Get online media source opt-out settings for a user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetUserOptOutsResponse>} - The async response
+     */
+    public CompletableFuture<GetUserOptOutsResponse> getUserOptOuts(GetUserOptOutsRequest request, Optional<String> serverURL) {
+        return getUserOptOuts(request, serverURL, Optional.empty());
     }
 
     /**

@@ -127,6 +127,20 @@ public class DVRs {
      * 
      * @param uuid Filter by DVR UUID.
      * @param lineup Filter by lineup.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListDVRsResponse listDVRs(Optional<String> uuid, Optional<String> lineup) {
+        return listDVRs(uuid, lineup, Optional.empty());
+    }
+
+    /**
+     * Get DVRs
+     * 
+     * <p>Get the list of all available DVRs
+     * 
+     * @param uuid Filter by DVR UUID.
+     * @param lineup Filter by lineup.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails

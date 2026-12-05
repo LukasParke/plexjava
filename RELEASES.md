@@ -539,3 +539,13 @@ Based on:
 - [java v0.25.3] .
 ### Releases
 - [Maven Central v0.25.3] https://central.sonatype.com/artifact/dev.plexapi/plexapi/0.25.3 - .
+
+## 2026-12-05 06:57:12
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.25.4] .
+### Releases
+- [Maven Central v0.25.4] https://central.sonatype.com/artifact/dev.plexapi/plexapi/0.25.4 - .

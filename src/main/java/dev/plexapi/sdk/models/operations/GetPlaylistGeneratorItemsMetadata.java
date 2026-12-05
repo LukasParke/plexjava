@@ -613,11 +613,12 @@ public class GetPlaylistGeneratorItemsMetadata {
     private Optional<Long> updatedAt;
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("useOriginalTitle")
-    private Optional<Boolean> useOriginalTitle;
+    private Optional<? extends GetPlaylistGeneratorItemsUseOriginalTitle> useOriginalTitle;
 
     /**
      * When the user has rated an item, this contains the user rating
@@ -759,7 +760,7 @@ public class GetPlaylistGeneratorItemsMetadata {
             @JsonProperty("thumbBlurHash") Optional<String> thumbBlurHash,
             @JsonProperty("titleSort") Optional<String> titleSort,
             @JsonProperty("updatedAt") Optional<Long> updatedAt,
-            @JsonProperty("useOriginalTitle") Optional<Boolean> useOriginalTitle,
+            @JsonProperty("useOriginalTitle") Optional<? extends GetPlaylistGeneratorItemsUseOriginalTitle> useOriginalTitle,
             @JsonProperty("userRating") Optional<Float> userRating,
             @JsonProperty("viewCount") Optional<Integer> viewCount,
             @JsonProperty("viewedLeafCount") Optional<Integer> viewedLeafCount,
@@ -1608,11 +1609,13 @@ public class GetPlaylistGeneratorItemsMetadata {
     }
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<Boolean> useOriginalTitle() {
-        return useOriginalTitle;
+    public Optional<GetPlaylistGeneratorItemsUseOriginalTitle> useOriginalTitle() {
+        return (Optional<GetPlaylistGeneratorItemsUseOriginalTitle>) useOriginalTitle;
     }
 
     /**
@@ -3134,9 +3137,10 @@ public class GetPlaylistGeneratorItemsMetadata {
     }
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
-    public GetPlaylistGeneratorItemsMetadata withUseOriginalTitle(boolean useOriginalTitle) {
+    public GetPlaylistGeneratorItemsMetadata withUseOriginalTitle(GetPlaylistGeneratorItemsUseOriginalTitle useOriginalTitle) {
         Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
         this.useOriginalTitle = Optional.ofNullable(useOriginalTitle);
         return this;
@@ -3144,9 +3148,10 @@ public class GetPlaylistGeneratorItemsMetadata {
 
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
-    public GetPlaylistGeneratorItemsMetadata withUseOriginalTitle(Optional<Boolean> useOriginalTitle) {
+    public GetPlaylistGeneratorItemsMetadata withUseOriginalTitle(Optional<? extends GetPlaylistGeneratorItemsUseOriginalTitle> useOriginalTitle) {
         Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
         this.useOriginalTitle = useOriginalTitle;
         return this;
@@ -3702,7 +3707,7 @@ public class GetPlaylistGeneratorItemsMetadata {
 
         private Optional<Long> updatedAt = Optional.empty();
 
-        private Optional<Boolean> useOriginalTitle = Optional.empty();
+        private Optional<? extends GetPlaylistGeneratorItemsUseOriginalTitle> useOriginalTitle = Optional.empty();
 
         private Optional<Float> userRating = Optional.empty();
 
@@ -5172,18 +5177,20 @@ public class GetPlaylistGeneratorItemsMetadata {
 
 
         /**
-         * Whether to display the original title.
+         * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+         * (true).
          */
-        public Builder useOriginalTitle(boolean useOriginalTitle) {
+        public Builder useOriginalTitle(GetPlaylistGeneratorItemsUseOriginalTitle useOriginalTitle) {
             Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
             this.useOriginalTitle = Optional.ofNullable(useOriginalTitle);
             return this;
         }
 
         /**
-         * Whether to display the original title.
+         * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+         * (true).
          */
-        public Builder useOriginalTitle(Optional<Boolean> useOriginalTitle) {
+        public Builder useOriginalTitle(Optional<? extends GetPlaylistGeneratorItemsUseOriginalTitle> useOriginalTitle) {
             Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
             this.useOriginalTitle = useOriginalTitle;
             return this;

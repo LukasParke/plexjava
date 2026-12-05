@@ -33,6 +33,7 @@ import java.lang.String;
 import java.lang.Throwable;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -47,6 +48,7 @@ public class GetSessionPlaylistIndex {
         final SDKConfiguration sdkConfiguration;
         final String baseUrl;
         final SecuritySource securitySource;
+        final Optional<Duration> timeout;
         final List<String> retryStatusCodes;
         final RetryConfig retryConfig;
         final HTTPClient client;
@@ -62,7 +64,8 @@ public class GetSessionPlaylistIndex {
                     this.sdkConfiguration.serverUrl(), this.sdkConfiguration.getServerVariableDefaults());
             this.securitySource = this.sdkConfiguration.securitySource();
             options
-                    .ifPresent(o -> o.validate(List.of(Options.Option.RETRY_CONFIG)));
+                    .ifPresent(o -> o.validate(List.of(Options.Option.RETRY_CONFIG, Options.Option.TIMEOUT)));
+            this.timeout = options.flatMap(Options::timeout).or(sdkConfiguration::timeout);
             this.retryStatusCodes = List.of("429");
             this.retryConfig = options
                     .flatMap(Options::retryConfig)
@@ -137,7 +140,8 @@ public class GetSessionPlaylistIndex {
                     this.baseUrl,
                     "/livetv/sessions/{sessionId}/{consumerId}/index.m3u8",
                     request, this.operationGlobals);
-            HTTPRequest req = new HTTPRequest(url, "GET");
+            HTTPRequest req = new HTTPRequest(url, "GET")
+                    .timeout(this.timeout);
             req.addHeader("Accept", "application/vnd.apple.mpegurl")
                     .addHeader("user-agent", SDKConfiguration.USER_AGENT);
             _headers.forEach((k, list) -> list.forEach(v -> req.addHeader(k, v)));
@@ -240,7 +244,6 @@ public class GetSessionPlaylistIndex {
     public static class Async extends Base
             implements AsyncRequestOperation<GetSessionPlaylistIndexRequest, dev.plexapi.sdk.models.operations.async.GetSessionPlaylistIndexResponse> {
         private final ScheduledExecutorService retryScheduler;
-
         public Async(
                 SDKConfiguration sdkConfiguration, Optional<Options> options,
                 ScheduledExecutorService retryScheduler, Headers _headers) {

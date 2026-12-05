@@ -304,6 +304,21 @@ public class AsyncDevices {
      * 
      * @param protocol Protocol to filter discovery.
      * @param grabberIdentifier Targeted grabber identifier.
+     * @return {@code CompletableFuture<DiscoverDevicesResponse>} - The async response
+     */
+    public CompletableFuture<DiscoverDevicesResponse> discoverDevices(Optional<? extends Protocol> protocol, Optional<String> grabberIdentifier) {
+        return discoverDevices(protocol, grabberIdentifier, Optional.empty());
+    }
+
+    /**
+     * Tell grabbers to discover devices
+     * 
+     * <p>Tell grabbers to discover devices
+     * 
+     * <p>If set, this operation will use Security#token from the global security.
+     * 
+     * @param protocol Protocol to filter discovery.
+     * @param grabberIdentifier Targeted grabber identifier.
      * @param options additional options
      * @return {@code CompletableFuture<DiscoverDevicesResponse>} - The async response
      */

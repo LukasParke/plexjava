@@ -650,11 +650,12 @@ public class MediaContainerWithPlaylistMetadataMetadata {
     private Optional<Long> updatedAt;
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("useOriginalTitle")
-    private Optional<Boolean> useOriginalTitle;
+    private Optional<? extends MediaContainerWithPlaylistMetadataUseOriginalTitle> useOriginalTitle;
 
     /**
      * When the user has rated an item, this contains the user rating
@@ -788,7 +789,7 @@ public class MediaContainerWithPlaylistMetadataMetadata {
             @JsonProperty("thumbBlurHash") Optional<String> thumbBlurHash,
             @JsonProperty("titleSort") Optional<String> titleSort,
             @JsonProperty("updatedAt") Optional<Long> updatedAt,
-            @JsonProperty("useOriginalTitle") Optional<Boolean> useOriginalTitle,
+            @JsonProperty("useOriginalTitle") Optional<? extends MediaContainerWithPlaylistMetadataUseOriginalTitle> useOriginalTitle,
             @JsonProperty("userRating") Optional<Float> userRating,
             @JsonProperty("viewCount") Optional<Integer> viewCount,
             @JsonProperty("viewedLeafCount") Optional<Integer> viewedLeafCount,
@@ -1694,11 +1695,13 @@ public class MediaContainerWithPlaylistMetadataMetadata {
     }
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<Boolean> useOriginalTitle() {
-        return useOriginalTitle;
+    public Optional<MediaContainerWithPlaylistMetadataUseOriginalTitle> useOriginalTitle() {
+        return (Optional<MediaContainerWithPlaylistMetadataUseOriginalTitle>) useOriginalTitle;
     }
 
     /**
@@ -3316,9 +3319,10 @@ public class MediaContainerWithPlaylistMetadataMetadata {
     }
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
-    public MediaContainerWithPlaylistMetadataMetadata withUseOriginalTitle(boolean useOriginalTitle) {
+    public MediaContainerWithPlaylistMetadataMetadata withUseOriginalTitle(MediaContainerWithPlaylistMetadataUseOriginalTitle useOriginalTitle) {
         Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
         this.useOriginalTitle = Optional.ofNullable(useOriginalTitle);
         return this;
@@ -3326,9 +3330,10 @@ public class MediaContainerWithPlaylistMetadataMetadata {
 
 
     /**
-     * Whether to display the original title.
+     * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+     * (true).
      */
-    public MediaContainerWithPlaylistMetadataMetadata withUseOriginalTitle(Optional<Boolean> useOriginalTitle) {
+    public MediaContainerWithPlaylistMetadataMetadata withUseOriginalTitle(Optional<? extends MediaContainerWithPlaylistMetadataUseOriginalTitle> useOriginalTitle) {
         Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
         this.useOriginalTitle = useOriginalTitle;
         return this;
@@ -3867,7 +3872,7 @@ public class MediaContainerWithPlaylistMetadataMetadata {
 
         private Optional<Long> updatedAt = Optional.empty();
 
-        private Optional<Boolean> useOriginalTitle = Optional.empty();
+        private Optional<? extends MediaContainerWithPlaylistMetadataUseOriginalTitle> useOriginalTitle = Optional.empty();
 
         private Optional<Float> userRating = Optional.empty();
 
@@ -5447,18 +5452,20 @@ public class MediaContainerWithPlaylistMetadataMetadata {
 
 
         /**
-         * Whether to display the original title.
+         * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+         * (true).
          */
-        public Builder useOriginalTitle(boolean useOriginalTitle) {
+        public Builder useOriginalTitle(MediaContainerWithPlaylistMetadataUseOriginalTitle useOriginalTitle) {
             Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
             this.useOriginalTitle = Optional.ofNullable(useOriginalTitle);
             return this;
         }
 
         /**
-         * Whether to display the original title.
+         * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1'
+         * (true).
          */
-        public Builder useOriginalTitle(Optional<Boolean> useOriginalTitle) {
+        public Builder useOriginalTitle(Optional<? extends MediaContainerWithPlaylistMetadataUseOriginalTitle> useOriginalTitle) {
             Utils.checkNotNull(useOriginalTitle, "useOriginalTitle");
             this.useOriginalTitle = useOriginalTitle;
             return this;

@@ -12,6 +12,7 @@ import dev.plexapi.sdk.utils.Options;
 import dev.plexapi.sdk.utils.RetryConfig;
 import dev.plexapi.sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class DeleteHomeUserRequestBuilder {
@@ -19,6 +20,7 @@ public class DeleteHomeUserRequestBuilder {
     private DeleteHomeUserRequest request;
     private Optional<String> serverURL = Optional.empty();
     private Optional<RetryConfig> retryConfig = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -55,10 +57,23 @@ public class DeleteHomeUserRequestBuilder {
         this.retryConfig = retryConfig;
         return this;
     }
+                
+    public DeleteHomeUserRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public DeleteHomeUserRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public DeleteHomeUserResponse call() {
         Optional<Options> options = Optional.of(Options.builder()
             .retryConfig(retryConfig)
+            .timeout(timeout)
             .build());
 
         RequestOperation<DeleteHomeUserRequest, DeleteHomeUserResponse> operation

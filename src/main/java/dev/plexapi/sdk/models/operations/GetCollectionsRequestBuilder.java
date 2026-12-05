@@ -11,12 +11,14 @@ import dev.plexapi.sdk.utils.Headers;
 import dev.plexapi.sdk.utils.Options;
 import dev.plexapi.sdk.utils.RetryConfig;
 import dev.plexapi.sdk.utils.Utils;
+import java.time.Duration;
 import java.util.Optional;
 
 public class GetCollectionsRequestBuilder {
 
     private GetCollectionsRequest request;
     private Optional<RetryConfig> retryConfig = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -41,10 +43,23 @@ public class GetCollectionsRequestBuilder {
         this.retryConfig = retryConfig;
         return this;
     }
+                
+    public GetCollectionsRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetCollectionsRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public GetCollectionsResponse call() {
         Optional<Options> options = Optional.of(Options.builder()
             .retryConfig(retryConfig)
+            .timeout(timeout)
             .build());
 
         RequestOperation<GetCollectionsRequest, GetCollectionsResponse> operation

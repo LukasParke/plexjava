@@ -11,11 +11,13 @@ import dev.plexapi.sdk.utils.Headers;
 import dev.plexapi.sdk.utils.Options;
 import dev.plexapi.sdk.utils.RetryConfig;
 import dev.plexapi.sdk.utils.Utils;
+import java.time.Duration;
 import java.util.Optional;
 
 public class GetIdentityRequestBuilder {
 
     private Optional<RetryConfig> retryConfig = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -34,10 +36,23 @@ public class GetIdentityRequestBuilder {
         this.retryConfig = retryConfig;
         return this;
     }
+                
+    public GetIdentityRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetIdentityRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public GetIdentityResponse call() {
         Optional<Options> options = Optional.of(Options.builder()
             .retryConfig(retryConfig)
+            .timeout(timeout)
             .build());
 
         RequestlessOperation<GetIdentityResponse> operation

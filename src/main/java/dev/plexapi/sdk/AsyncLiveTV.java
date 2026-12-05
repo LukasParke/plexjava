@@ -139,6 +139,19 @@ public class AsyncLiveTV {
      * 
      * @param dvrId Filter by DVR ID.
      * @param channel Filter by channel ID.
+     * @return {@code CompletableFuture<GetSessionsResponse>} - The async response
+     */
+    public CompletableFuture<GetSessionsResponse> getSessions(Optional<Long> dvrId, Optional<Long> channel) {
+        return getSessions(dvrId, channel, Optional.empty());
+    }
+
+    /**
+     * Get all sessions
+     * 
+     * <p>Get all livetv sessions and metadata
+     * 
+     * @param dvrId Filter by DVR ID.
+     * @param channel Filter by channel ID.
      * @param options additional options
      * @return {@code CompletableFuture<GetSessionsResponse>} - The async response
      */

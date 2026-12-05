@@ -294,6 +294,18 @@ public class AsyncGeneral {
      * <p>List webhook URLs for the logged-in user.
      * 
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetUserWebhooksResponse>} - The async response
+     */
+    public CompletableFuture<GetUserWebhooksResponse> getUserWebhooks(Optional<String> serverURL) {
+        return getUserWebhooks(serverURL, Optional.empty());
+    }
+
+    /**
+     * User Webhooks
+     * 
+     * <p>List webhook URLs for the logged-in user.
+     * 
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetUserWebhooksResponse>} - The async response
      */
@@ -328,6 +340,19 @@ public class AsyncGeneral {
      */
     public CompletableFuture<AddUserWebhookResponse> addUserWebhook(AddUserWebhookRequest request) {
         return addUserWebhook(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Add User Webhook
+     * 
+     * <p>Add a webhook URL for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<AddUserWebhookResponse>} - The async response
+     */
+    public CompletableFuture<AddUserWebhookResponse> addUserWebhook(AddUserWebhookRequest request, Optional<String> serverURL) {
+        return addUserWebhook(request, serverURL, Optional.empty());
     }
 
     /**
@@ -415,6 +440,19 @@ public class AsyncGeneral {
      */
     public CompletableFuture<GetCloudServerResponse> getCloudServer(GetCloudServerRequest request) {
         return getCloudServer(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Cloud Server
+     * 
+     * <p>Get Plex Cloud server status for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetCloudServerResponse>} - The async response
+     */
+    public CompletableFuture<GetCloudServerResponse> getCloudServer(GetCloudServerRequest request, Optional<String> serverURL) {
+        return getCloudServer(request, serverURL, Optional.empty());
     }
 
     /**
@@ -661,6 +699,19 @@ public class AsyncGeneral {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetGeoIPResponse>} - The async response
+     */
+    public CompletableFuture<GetGeoIPResponse> getGeoIP(GetGeoIPRequest request, Optional<String> serverURL) {
+        return getGeoIP(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get GeoIP
+     * 
+     * <p>Get GeoIP lookup information for the current request.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetGeoIPResponse>} - The async response
      */
@@ -737,6 +788,19 @@ public class AsyncGeneral {
      */
     public CompletableFuture<GetIPResponse> getIP(GetIPRequest request) {
         return getIP(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get IP
+     * 
+     * <p>Get the public IP address detected by Plex.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetIPResponse>} - The async response
+     */
+    public CompletableFuture<GetIPResponse> getIP(GetIPRequest request, Optional<String> serverURL) {
+        return getIP(request, serverURL, Optional.empty());
     }
 
     /**
@@ -1563,6 +1627,19 @@ public class AsyncGeneral {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetWebhooksResponse>} - The async response
+     */
+    public CompletableFuture<GetWebhooksResponse> getWebhooks(GetWebhooksRequest request, Optional<String> serverURL) {
+        return getWebhooks(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Get Webhooks
+     * 
+     * <p>List configured webhook URLs for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<GetWebhooksResponse>} - The async response
      */
@@ -1608,6 +1685,19 @@ public class AsyncGeneral {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<AddWebhookResponse>} - The async response
+     */
+    public CompletableFuture<AddWebhookResponse> addWebhook(AddWebhookRequest request, Optional<String> serverURL) {
+        return addWebhook(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Add Webhook
+     * 
+     * <p>Add a webhook URL for the logged-in user.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return {@code CompletableFuture<AddWebhookResponse>} - The async response
      */
@@ -1644,6 +1734,19 @@ public class AsyncGeneral {
      */
     public CompletableFuture<GetPlexDownloadsResponse> getPlexDownloads(GetPlexDownloadsRequest request) {
         return getPlexDownloads(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Plex Downloads
+     * 
+     * <p>Get available Plex update downloads for a specific channel (e.g. `plexpass`, `public`).
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return {@code CompletableFuture<GetPlexDownloadsResponse>} - The async response
+     */
+    public CompletableFuture<GetPlexDownloadsResponse> getPlexDownloads(GetPlexDownloadsRequest request, Optional<String> serverURL) {
+        return getPlexDownloads(request, serverURL, Optional.empty());
     }
 
     /**

@@ -102,6 +102,20 @@ public class Provider {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public AddToWatchlistResponse addToWatchlist(AddToWatchlistRequest request, Optional<String> serverURL) {
+        return addToWatchlist(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Add to Watchlist
+     * 
+     * <p>Add an item to the user's Plex Discover watchlist.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -138,6 +152,20 @@ public class Provider {
      */
     public RemoveFromWatchlistResponse removeFromWatchlist(RemoveFromWatchlistRequest request) {
         return removeFromWatchlist(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Remove from Watchlist
+     * 
+     * <p>Remove an item from the user's Plex Discover watchlist.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public RemoveFromWatchlistResponse removeFromWatchlist(RemoveFromWatchlistRequest request, Optional<String> serverURL) {
+        return removeFromWatchlist(request, serverURL, Optional.empty());
     }
 
     /**
@@ -192,6 +220,20 @@ public class Provider {
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public SearchDiscoverResponse searchDiscover(SearchDiscoverRequest request, Optional<String> serverURL) {
+        return searchDiscover(request, serverURL, Optional.empty());
+    }
+
+    /**
+     * Search Discover
+     * 
+     * <p>Search movies and shows in Plex Discover.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -228,6 +270,20 @@ public class Provider {
      */
     public GetWatchlistResponse getWatchlist(GetWatchlistRequest request) {
         return getWatchlist(request, Optional.empty(), Optional.empty());
+    }
+
+    /**
+     * Get Watchlist
+     * 
+     * <p>Get the user's Plex Discover watchlist.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param serverURL Overrides the server URL.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetWatchlistResponse getWatchlist(GetWatchlistRequest request, Optional<String> serverURL) {
+        return getWatchlist(request, serverURL, Optional.empty());
     }
 
     /**

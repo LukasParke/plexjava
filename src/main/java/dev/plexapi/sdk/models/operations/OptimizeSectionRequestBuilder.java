@@ -11,12 +11,14 @@ import dev.plexapi.sdk.utils.Headers;
 import dev.plexapi.sdk.utils.Options;
 import dev.plexapi.sdk.utils.RetryConfig;
 import dev.plexapi.sdk.utils.Utils;
+import java.time.Duration;
 import java.util.Optional;
 
 public class OptimizeSectionRequestBuilder {
 
     private OptimizeSectionRequest request;
     private Optional<RetryConfig> retryConfig = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -41,10 +43,23 @@ public class OptimizeSectionRequestBuilder {
         this.retryConfig = retryConfig;
         return this;
     }
+                
+    public OptimizeSectionRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public OptimizeSectionRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public OptimizeSectionResponse call() {
         Optional<Options> options = Optional.of(Options.builder()
             .retryConfig(retryConfig)
+            .timeout(timeout)
             .build());
 
         RequestOperation<OptimizeSectionRequest, OptimizeSectionResponse> operation
